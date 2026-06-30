@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài 3: Đồng hồ đếm ngược</title>
+    <style>
+        body { font-family: Arial, sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; background: #222; color: #fff; flex-direction: column; }
+        .timer-box { font-size: 5rem; font-weight: bold; background: #333; padding: 20px 40px; border-radius: 10px; box-shadow: 0 0 20px rgba(0,0,0,0.5); transition: all 0.5s ease; }
+        
+        /* Hiệu ứng nhấp nháy màu đỏ cảnh báo khi < 1 phút */
+        .warning { color: #ff3333; animation: blink 1s infinite alternative; }
+        @keyframes blink {
+            0% { opacity: 1; transform: scale(1); }
+            100% { opacity: 0.7; transform: scale(1.05); }
+        }
+    </style>
+</head>
+<body>
+    <p><a href="index.html" style="color:#aaa; text-decoration: none;">← Quay lại Trang chủ</a></p>
+    <div class="timer-box" id="timer">10:00</div>
+
+    <script>
+        let totalSeconds = 10 * 60; // 10 phút đổi ra giây
+        const timerElement = document.getElementById('timer');
+
+        const countdown = setInterval(() => {
+            let minutes = Math.floor(totalSeconds / 60);
+            let seconds = totalSeconds % 60;
+
+            // Định dạng MM:SS bằng cách đệm số 0 phía trước
+            minutes = minutes < 10 ? '0' + minutes : minutes;
+            seconds = seconds < 10 ? '0' + seconds : seconds;
+
+            timerElement.textContent = `${minutes}:${seconds}`;
+
+            // Khi thời gian dưới 1 phút (60 giây), thêm class cảnh báo animation CSS
+            if (totalSeconds < 60) {
+                timerElement.classList.add('warning');
+            }
+
+            if (totalSeconds <= 0) {
+                clearInterval(countdown); // Xóa Interval để tránh Memory Leak
+                alert('Hết giờ làm bài!');
+            }
+
+            totalSeconds--;
+        }, 1000);
+    </script>
+</body>
+</html>

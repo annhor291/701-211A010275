@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trang Chủ - Kì Thi Kết Thúc Học Phần</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; margin: 0; padding: 0; background: #f0f2f5; color: #333; }
+        header { background: #007bff; color: white; padding: 20px; text-align: center; }
+        nav { background: #343a40; padding: 10px; display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; }
+        nav a { color: white; text-decoration: none; font-weight: bold; padding: 5px 10px; border-radius: 4px; }
+        nav a:hover { background: #495057; }
+        .container { max-width: 800px; margin: 30px auto; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        h2 { border-bottom: 2px solid #007bff; padding-bottom: 10px; color: #007bff; }
+        table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+        table, th, td { border: 1px solid #ddd; padding: 12px; text-align: left; }
+        th { background-color: #f2f2f2; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>BÀI THI KẾT THÚC HỌC PHẦN</h1>
+        <p>Sinh viên thực hiện: Nguyễn Hoàng Duy An - Lớp: 701</p>
+    </header>
+
+    <nav>
+        <a href="index.html">Trang Chủ (Điểm danh)</a>
+        <a href="lythuyet.html">a) Trả lời Lý thuyết</a>
+        <a href="baitap01.html">Bài thực hành 1</a>
+        <a href="baitap02.html">Bài thực hành 2</a>
+        <a href="baitap03.html">Bài thực hành 3</a>
+        <a href="baitap18.html">b) Kết quả Bài tập 18</a>
+        <a href="baitap19.html">c) Kết quả Bài tập 19</a>
+    </nav>
+
+    <div class="container">
+        <h2>d) Thông Tin Điểm Danh Sinh Viên</h2>
+        <table>
+            <tr>
+                <th>Mục thông tin</th>
+                <th>Nội dung chi tiết</th>
+            </tr>
+            <tr>
+                <td><strong>Họ và tên</strong></td>
+                <td>Nguyễn Hoàng Duy An</td>
+            </tr>
+            <tr>
+                <td><strong>Mã số sinh viên (MSSV)</strong></td>
+                <td>211A010275</td>
+            </tr>
+            <tr>
+                <td><strong>Lớp học phần</strong></td>d:\portfolio\baitap18.html
+                <td>701 - Thiết kế web</td>
+            </tr>
+            <tr>
+                <td><strong>Ngày thực hiện bài thi</strong></td>
+                <td>30/06/2026</td>
+            </tr>
+            <tr>
+                <td><strong>URL Link Deploy bài làm</strong></td>
+                <td><a href="https://username.github.io/701-MSSV/" target="_blank" id="deployLink">https://username.github.io/701-MSSV/</a></td>
+            </tr>
+        </table>
+    </div>
+
+    <script>
+        // Tự động cập nhật link deploy theo tên miền hiện tại để tránh sai sót chính tả khi làm bài
+        document.getElementById('deployLink').href = window.location.href;
+        document.getElementById('deployLink').innerText = window.location.href;
+    </script>
+</body>
+</html>

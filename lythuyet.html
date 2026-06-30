@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Đáp án Phần Lý thuyết</title>
+    <style>
+        body { font-family: Arial, sans-serif; line-height: 1.6; padding: 20px; max-width: 800px; margin: 0 auto; background: #f9f9f9; }
+        h1 { color: #333; text-align: center; }
+        h2 { color: #0056b3; margin-top: 20px; border-bottom: 2px solid #0056b3; padding-bottom: 5px; }
+        code { background: #eee; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        pre { background: #eee; padding: 10px; border-radius: 5px; overflow-x: auto; }
+    </style>
+</head>
+<body>
+    <p><a href="index.html">← Quay lại Trang chủ</a></p>
+    <h1>ĐÁP ÁN PHẦN LÝ THUYẾT</h1>
+
+    <h2>Câu 1: Phân biệt Position Absolute và Relative</h2>
+    <ul>
+        <li><strong>Position: relative:</strong> Định vị phần tử theo vị trí bình thường ban đầu của nó. Khi dùng <code>top, left...</code>, nó dịch chuyển nhưng vẫn giữ nguyên khoảng trống chiếm chỗ ban đầu trong luồng tài liệu (document flow).</li>
+        <li><strong>Position: absolute:</strong> Định vị phần tử theo phần tử cha gần nhất có thuộc tính <code>position</code> (khác <code>static</code>). Nó bị tách hoàn toàn khỏi luồng tài liệu, không để lại khoảng trống.</li>
+    </ul>
+    <p><strong>Ví dụ Responsive:</strong> Thường dùng làm menu dropdown hoặc icon thông báo trên góc ảnh. Phần tử cha là card ảnh đặt <code>relative</code>, icon "Hot" đặt <code>absolute; top: 10px; right: 10px;</code>. Dù màn hình co giãn, icon luôn bám theo góc card.</p>
+    <p><strong>Ảnh hưởng Deploy:</strong> Bản thân thuộc tính CSS không đổi khi lên hosting, nhưng nếu không dùng đơn vị linh hoạt (như %, vh, vw, rem) mà cố định <code>px</code>, giao diện sẽ bị vỡ trên các thiết bị di động có độ phân giải khác nhau.</p>
+
+    <h2>Câu 2: Quy trình Đăng ký Domain, Cấu hình Hosting & Bảo mật</h2>
+    <p><strong>Quy trình:</strong> (1) Mua tên miền tại nhà đăng ký (P.A Việt Nam, Mắt Bão, Namecheap...). (2) Thuê hosting (hoặc dùng Netlify/GitHub Pages). (3) Trỏ bản ghi DNS (A record về IP Hosting, hoặc CNAME về domain của dịch vụ cloud).</p>
+    <p><strong>Vai trò DNS:</strong> Như một cuốn danh bạ, dịch tên miền (dạng chữ dễ nhớ như <code>example.com</code>) thành địa chỉ IP (dạng số như <code>192.168.1.1</code>) để trình duyệt tìm đúng máy chủ chứa mã nguồn.</p>
+    <p><strong>2 Công cụ Deploy miễn phí:</strong> GitHub Pages (deploy trực tiếp từ kho lưu trữ GitHub) và Netlify (hỗ trợ CI/CD, tự động build khi push code).</p>
+    <p><strong>Rủi ro bảo mật:</strong> Nếu không cấu hình HTTPS (SSL/TLS), dữ liệu truyền giữa client và server (như mật khẩu bằng JS gửi đi) sẽ bị lộ dạng text thô, dễ bị tấn công Man-in-the-middle (MITM).</p>
+
+    <h2>Câu 3: So sánh Let, Const, Var và Hoisting</h2>
+    <table border="1" cellpadding="5" style="border-collapse: collapse; width: 100%;">
+        <tr style="background: #ddd;"><th>Đặc tính</th><th>var</th><th>let</th><th>const</th></tr>
+        <tr><td><strong>Scope</strong></td><td>Function scope</td><td>Block scope <code>{}</code></td><td>Block scope <code>{}</code></td></tr>
+        <tr><td><strong>Hoisting</strong></td><td>Có (khởi tạo giá trị là <code>undefined</code>)</td><td>Có (nhưng nằm trong "Temporal Dead Zone", gọi trước bị lỗi)</td><td>Có (nằm trong "Temporal Dead Zone")</td></tr>
+        <tr><td><strong>Gán lại giá trị</strong></td><td>Có</td><td>Có</td><td>Không (Hằng số)</td></tr>
+    </table>
+    <p><strong>Ví dụ lỗi thường gặp:</strong> Do cơ chế hoisting của <code>var</code>:</p>
+    <pre>
+console.log(x); // Kết quả: undefined (không báo lỗi, gây logic sai)
+var x = 5;
+
+console.log(y); // Lỗi: ReferenceError (An toàn hơn nhờ let)
+let y = 10;</pre>
+    <p><strong>Cách debug bằng Chrome DevTools:</strong> Nhấn F12 → Chọn tab <strong>Sources</strong> → Tìm file JS → Click vào hàng muốn kiểm tra để đặt <em>Breakpoint</em> → Tải lại trang và rê chuột vào biến để xem giá trị thực tế tại thời điểm chạy.</p>
+
+    <h2>Câu 4: Event Delegation trong JavaScript</h2>
+    <p><strong>Khái niệm:</strong> Là kỹ thuật tận dụng cơ chế "Sự kiện nổi bọt" (Event Bubbling). Thay vì gắn trình lắng nghe sự kiện (Event Listener) cho từng phần tử con, ta chỉ gắn duy nhất 1 listener vào phần tử cha, rồi dùng <code>event.target</code> để nhận biết chính xác phần tử con nào được click.</p>
+    <p><strong>Ví dụ danh sách động:</strong> Khi thêm mới <code>&lt;li&gt;</code> vào <code>&lt;ul id="parent"&gt;</code> bằng JS, các nút mới này không cần gắn lại hàm click. Chỉ cần lắng nghe ở <code>#parent</code>.</p>
+    <p><strong>Lợi ích hiệu suất:</strong> Giảm lượng bộ nhớ tiêu thụ (Memory footprint) vì ít phải tạo đối tượng lắng nghe sự kiện; tránh rò rỉ bộ nhớ khi xóa phần tử con; code ngắn gọn, dễ quản lý.</p>
+</body>
+</html>

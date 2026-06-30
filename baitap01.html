@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài 1: Danh sách sản phẩm</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; background: #f4f4f4; }
+        .search-container { margin-bottom: 20px; text-align: center; }
+        #searchBar { padding: 10px; width: 60%; max-width: 400px; border: 1px solid #ccc; border-radius: 4px; }
+        .product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 20px; }
+        .product-card { background: white; padding: 15px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); text-align: center; }
+        .product-card h3 { margin: 10px 0; color: #333; }
+        .product-card p { color: #e44d26; font-weight: bold; }
+        .error-msg { color: red; text-align: center; font-weight: bold; width: 100%; grid-column: 1 / -1; }
+    </style>
+</head>
+<body>
+    <p><a href="index.html">← Quay lại Trang chủ</a></p>
+    <h2 style="text-align:center;">Danh sách sản phẩm</h2>
+    
+    <div class="search-container">
+        <input type="text" id="searchBar" placeholder="Nhập tên sản phẩm cần tìm...">
+    </div>
+
+    <div class="product-grid" id="productContainer"></div>
+
+    <script>
+        const products = [
+            { id: 1, name: "Điện thoại iPhone 15", price: "25.000.000đ" },
+            { id: 2, name: "Samsung Galaxy S24", price: "22.500.000đ" },
+            { id: 3, name: "Laptop Dell XPS 13", price: "35.000.000đ" },
+            { id: 4, name: "Tai nghe Sony WH-1000XM5", price: "8.000.000đ" },
+            { id: 5, name: "Bàn phím cơ Keychron K2", price: "2.100.000đ" }
+        ];
+
+        const container = document.getElementById('productContainer');
+        const searchBar = document.getElementById('searchBar');
+
+        function renderProducts(list) {
+            container.innerHTML = "";
+            if (list.length === 0) {
+                container.innerHTML = `<p class="error-msg">Không tìm thấy sản phẩm phù hợp!</p>`;
+                return;
+            }
+            list.forEach(p => {
+                container.innerHTML += `
+                    <div class="product-card">
+                        <h3>${p.name}</h3>
+                        <p>${p.price}</p>
+                    </div>
+                `;
+            });
+        }
+
+        searchBar.addEventListener('input', (e) => {
+            // Xử lý chống Injection: chuyển thành text thuần, loại bỏ ký tự HTML đặc biệt
+            let keyword = e.target.value.replace(/<\/?[^>]+(>|$)/g, "").trim().toLowerCase();
+            
+            const filtered = products.filter(p => p.name.toLowerCase().includes(keyword));
+            renderProducts(filtered);
+        });
+
+        // Khởi tạo ban đầu
+        renderProducts(products);
+    </script>
+</body>
+</html>
